@@ -5,6 +5,7 @@ namespace Cashback\Tests\Doubles;
 use Cashback\Tests\Doubles\Mappers\TransactionMapper;
 use Cashback\Transactions\Repositories\TransactionRepository;
 use Cashback\Transactions\Entities\Transaction;
+use Cashback\Transactions\ValueObjects\TransactionID;
 use Illuminate\Support\Collection;
 
 class InMemoryTransactionRepository implements TransactionRepository
@@ -16,9 +17,9 @@ class InMemoryTransactionRepository implements TransactionRepository
         $this->transactions = new Collection($transactions);
     }
 
-    public function find($id): ?Transaction
+    public function find(TransactionID $id): ?Transaction
     {
-        $existing = $this->transactions->first(fn(array $row) => $row['id'] === $id);
+        $existing = $this->transactions->first(fn(array $row) => (string) $row['id'] === $id->value());
 
         if (! $existing) {
             return null;
@@ -27,10 +28,10 @@ class InMemoryTransactionRepository implements TransactionRepository
         return TransactionMapper::toDomain($existing);
     }
 
-    public function findByExternalTransactionId($externalTransactionId): ?Transaction
+    public function findByExternalTransactionId(string $externalTransactionId): ?Transaction
     {
         $existing = $this->transactions->first(
-            fn(array $row) => $row['external_transaction_id'] === $externalTransactionId
+            fn(array $row) => ($row['external_transaction_id'] ?? null) === $externalTransactionId
         );
 
         if (! $existing) {
@@ -40,11 +41,11 @@ class InMemoryTransactionRepository implements TransactionRepository
         return TransactionMapper::toDomain($existing);
     }
 
-    public function listByUserId($userId): array
+    public function listByUserId(string $userId, int $page, int $perPage): array
     {
         return $this->mapToDomain($this->transactions->filter(
-            fn(array $row) => $row['user_id'] === $userId
-        ));
+            fn(array $row) => (string) $row['user_id'] === $userId
+        )->forPage($page, $perPage));
     }
 
     protected function mapToDomain(Collection $rows): array
@@ -74,7 +75,7 @@ class InMemoryTransactionRepository implements TransactionRepository
 
     public function update(Transaction $transaction): void
     {
-        $existing = $this->find($transaction->id());
+        $existing = $this->find(new TransactionID((string) $transaction->id()));
 
         if (! $existing) {
             throw new \RuntimeException('Transaction not found for update');

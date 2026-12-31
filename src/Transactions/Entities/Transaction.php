@@ -65,20 +65,32 @@ final class Transaction
         return $this->cashbackAmount->currency()->value();
     }
 
-    public function confirm(DateTimeImmutable $confirmedAt): self
+    public function markPending(): void
     {
-        if (in_array($this->status, [TransactionStatus::TRACKED, TransactionStatus::PENDING], true)) {
-            $this->status = TransactionStatus::CONFIRMED;
-            $this->confirmedAt = $confirmedAt;
-            $this->recordEvent(new TransactionConfirmed(
-                new TransactionID((string) $this->id),
-                $confirmedAt
-            ));
-
-            return $this;
+        if (! $this->status->canTransitionTo(TransactionStatus::PENDING)) {
+            throw new \RuntimeException(
+                "Transaction cannot be marked pending from status [{$this->status->value}]"
+            );
         }
 
-        throw TransactionCannotBeConfirmed::fromStatus($this->status->value);
+        $this->status = TransactionStatus::PENDING;
+    }
+
+    public function confirm(DateTimeImmutable $confirmedAt): self
+    {
+        if (! $this->status->canTransitionTo(TransactionStatus::CONFIRMED)) {
+            throw TransactionCannotBeConfirmed::fromStatus($this->status->value);
+        }
+
+        $this->status = TransactionStatus::CONFIRMED;
+        $this->confirmedAt = $confirmedAt;
+
+        $this->recordEvent(new TransactionConfirmed(
+            new TransactionID((string) $this->id),
+            $confirmedAt
+        ));
+
+        return $this;
     }
 
     public function reverse(DateTimeImmutable $reversedAt): void

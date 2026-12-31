@@ -5,6 +5,8 @@ namespace Cashback\Offers\Actions;
 use Cashback\Offers\Contracts\Actions\UpdatesMerchantAction as UpdatesMerchantActionContract;
 use Cashback\Offers\DTOs\Actions\UpdateMerchantData;
 use Cashback\Offers\DTOs\MerchantData;
+use Cashback\Offers\Entities\Merchant;
+use Cashback\Offers\Exceptions\MerchantNotFound;
 use Cashback\Offers\Mappers\MerchantEntityMapper;
 use Cashback\Offers\Repositories\MerchantRepository;
 
@@ -19,14 +21,22 @@ class UpdateMerchantAction implements UpdatesMerchantActionContract
     {
         $validated = $data->validate();
 
-        $merchantData = $this->merchantEntityMapper->mapValidatedUpdateToData($validated);
+        $existing = $this->merchants->find($validated['id']);
+        if ($existing === null) {
+            throw new MerchantNotFound('Merchant not found for update');
+        }
 
-        $this->merchants->update(
-            $this->merchantEntityMapper->mapDataToEntity($merchantData)
+        $updated = new Merchant(
+            id: $existing->id(),
+            name: $validated['name'],
+            slug: $validated['slug'],
+            status: $validated['status'] ?? $existing->status(),
+            websiteUrl: $validated['website_url'] ?? '',
+            logoUrl: $validated['logo_url'] ?? '',
         );
 
-        $fresh = $this->merchants->find((int) $validated['id']);
+        $this->merchants->update($updated);
 
-        return $this->merchantEntityMapper->mapEntityToData($fresh);
+        return $this->merchantEntityMapper->mapEntityToData($updated);
     }
 }

@@ -4,6 +4,7 @@ namespace Cashback\Ledger\Actions;
 
 use Cashback\Ledger\Contracts\PostsPendingCashbackAction;
 use Cashback\Ledger\Repositories\LedgerEntryRepository;
+use Cashback\Support\NotImplemented;
 
 class PostPendingCashback implements PostsPendingCashbackAction
 {
@@ -17,6 +18,6 @@ class PostPendingCashback implements PostsPendingCashbackAction
         int $amountInMinor,
         string $currency,
     ): void {
-        //
+        throw NotImplemented::method(__METHOD__);
     }
 }

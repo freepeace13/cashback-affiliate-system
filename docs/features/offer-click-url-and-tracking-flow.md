@@ -98,6 +98,16 @@ $result = $recordOfferClick->record(new RecordOfferClickData(
 
 `RecordOfferClick` will derive `merchantId`, `affiliateNetworkId`, and `trackingUrl` from the offer identified by `offerId`.
 
+## Security
+
+The click URL is not signed. Anyone can edit `userId`, `offerId` and
+`destinationUrl` before the request reaches your controller, so the application
+that hosts this flow should:
+
+- take the user from the session rather than trusting `userId`, or sign the URL;
+- check that `destinationUrl` belongs to the offer's merchant before redirecting,
+  otherwise the endpoint is an open redirect.
+
 ## Error handling
 
 - URL extraction errors: `InvalidArgumentException` from `OfferClickTrackingParams::fromUrl`.

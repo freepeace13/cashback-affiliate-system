@@ -4,6 +4,7 @@ namespace Cashback\Ledger\Services;
 
 use Cashback\Contracts\LedgerPostingContract;
 use Cashback\Ledger\Repositories\LedgerEntryRepository;
+use Cashback\Support\NotImplemented;
 
 class LedgerPostingService implements LedgerPostingContract
 {
@@ -18,7 +19,7 @@ class LedgerPostingService implements LedgerPostingContract
         string $currency,
     ): void
     {
-        //
+        throw NotImplemented::method(__METHOD__);
     }
 
     public function reversePendingCashback(
@@ -28,6 +29,6 @@ class LedgerPostingService implements LedgerPostingContract
         string $currency,
     ): void
     {
-        //
+        throw NotImplemented::method(__METHOD__);
     }
 }

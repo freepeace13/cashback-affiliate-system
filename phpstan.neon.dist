@@ -1,0 +1,17 @@
+parameters:
+    level: 5
+    paths:
+        - src
+        - tests
+    ignoreErrors:
+        # Constructor dependencies of use cases that still throw NotImplemented.
+        -
+            identifier: property.onlyWritten
+            paths:
+                - src/Ledger
+                - src/Transactions/Actions/RecordConversionAction.php
+                - src/Transactions/Actions/ReverseTransactionAction.php
+        # The Validator facade only needs a container, not a full application.
+        -
+            identifier: argument.type
+            path: tests/TestCase.php

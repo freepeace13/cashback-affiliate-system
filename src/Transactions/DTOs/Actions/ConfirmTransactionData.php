@@ -16,7 +16,7 @@ class ConfirmTransactionData extends ActionData
     {
         return [
             'transactionId' => ['required', 'string', 'max:255'],
-            'confirmedAt' => ['required', 'datetime'],
+            'confirmedAt' => ['required', 'date'],
         ];
     }
 }

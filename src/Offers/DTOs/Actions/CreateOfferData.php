@@ -2,7 +2,9 @@
 
 namespace Cashback\Offers\DTOs\Actions;
 
+use Cashback\Offers\Enums\OfferStatus;
 use Cashback\Support\ActionData;
+use Illuminate\Validation\Rule;
 
 class CreateOfferData extends ActionData
 {
@@ -26,10 +28,10 @@ class CreateOfferData extends ActionData
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:255'],
             'trackingUrl' => ['required', 'url'],
-            'cashbackType' => ['required', 'string', 'max:255'],
+            'cashbackType' => ['required', Rule::in(['percentage', 'flat'])],
             'cashbackValue' => ['required', 'numeric', 'min:0'],
             'currency' => ['required', 'string', 'max:255'],
-            'status' => ['required', 'string', 'max:255'],
+            'status' => ['required', Rule::enum(OfferStatus::class)],
             'merchantId' => ['required', 'integer', 'min:1'],
             'affiliateNetworkId' => ['required', 'integer', 'min:1'],
             'startsAt' => ['nullable', 'string', 'date'],

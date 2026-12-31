@@ -20,8 +20,8 @@ class LedgerEntry
         private Money $amount,
         private Currency $currency,
         private ?string $description = null,
-        private ?string $referenceType,
-        private ?string $referenceId,
+        private ?string $referenceType = null,
+        private ?string $referenceId = null,
     ) {}
 
     public function id(): int

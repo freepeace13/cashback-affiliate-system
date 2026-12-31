@@ -11,6 +11,7 @@ use Cashback\Tests\TestCase;
 use Cashback\Tracking\Actions\RecordOfferClick;
 use Cashback\Tracking\DTOs\Actions\RecordOfferClickData;
 use Cashback\Tracking\Entities\Click;
+use Cashback\Tracking\Events\ClickCreated;
 use Cashback\Tracking\Mappers\ClickEntityMapper;
 use Cashback\Tracking\Repositories\ClickWriteRepository;
 
@@ -65,7 +66,7 @@ final class OfferClickTrackingFlowTest extends TestCase
         $eventBus = new class implements EventBus {
             public array $published = [];
 
-            public function publish($event): void
+            public function publish(object $event): void
             {
                 $this->published[] = $event;
             }
@@ -98,6 +99,11 @@ final class OfferClickTrackingFlowTest extends TestCase
         ));
 
         $this->assertSame('click-100', $result->id);
+        $this->assertSame(17, $result->offerId);
+        $this->assertSame(13, $result->merchantId);
+        $this->assertSame(7, $result->affiliateNetworkId);
+        $this->assertSame('https://merchant.test/product/123', $result->destinationUrl);
+        $this->assertSame('https://network.test/track?offer=17', $result->trackingUrl);
         $this->assertNotNull($clickWriteRepo->savedClick);
         $this->assertSame('user-42', $clickWriteRepo->savedClick->userId());
         $this->assertSame(13, $clickWriteRepo->savedClick->merchantId());
@@ -106,5 +112,7 @@ final class OfferClickTrackingFlowTest extends TestCase
         $this->assertSame('https://merchant.test/product/123', $clickWriteRepo->savedClick->destinationUrl());
         $this->assertSame('https://network.test/track?offer=17', $clickWriteRepo->savedClick->trackingUrl());
         $this->assertCount(1, $eventBus->published);
+        $this->assertInstanceOf(ClickCreated::class, $eventBus->published[0]);
+        $this->assertSame($result, $eventBus->published[0]->clickData);
     }
 }

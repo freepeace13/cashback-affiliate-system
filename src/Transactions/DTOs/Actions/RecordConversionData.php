@@ -24,12 +24,13 @@ class RecordConversionData extends ActionData
     {
         return [
             'clickRef' => ['nullable', 'string', 'max:255'],
-            'currency' => ['required', 'string', 'max:255'],
-            'orderAmountInMinor' => ['required', 'numeric', 'min:0'],
-            'commissionAmount' => ['required', 'numeric', 'min:0'],
-            'cashbackAmount' => ['required', 'numeric', 'min:0'],
-            'status' => ['required', 'string', 'max:255'],
-            'occurredAt' => ['required', 'datetime'],
+            // Value objects and enums enforce their own invariants.
+            'currency' => ['required'],
+            'orderAmountInMinor' => ['required'],
+            'commissionAmount' => ['required'],
+            'cashbackAmount' => ['required'],
+            'status' => ['required'],
+            'occurredAt' => ['required', 'date'],
         ];
     }
 }

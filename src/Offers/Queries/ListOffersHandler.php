@@ -21,7 +21,7 @@ class ListOffersHandler implements ListOffersQueryHandler
     public function handle(ListOffersQuery $query): array
     {
         return $this->offerListProjector->toDataList(
-            $this->offerQueries->listActiveOffers()
+            $this->offerQueries->listOffers()
         );
     }
 }

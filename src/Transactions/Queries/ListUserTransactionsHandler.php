@@ -18,7 +18,11 @@ class ListUserTransactionsHandler implements ListUserTransactionsQueryHandler
 
     public function handle(ListUserTransactionsQuery $query): array
     {
-        $transactions = $this->transactions->listByUserId($query->userId);
+        $transactions = $this->transactions->listByUserId(
+            $query->userId,
+            $query->page,
+            $query->perPage,
+        );
 
         return array_map(
             fn (Transaction $transaction): TransactionData => $this->transactionEntityMapper->mapEntityToData($transaction),

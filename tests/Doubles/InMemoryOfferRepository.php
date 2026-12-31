@@ -16,6 +16,11 @@ final class InMemoryOfferRepository implements OfferRepository
         $this->offers = new Collection($offers);
     }
 
+    public function listOffers(): array
+    {
+        return $this->mapToDomain($this->offers);
+    }
+
     public function listActiveOffers(): array
     {
         return $this->mapToDomain($this->offers->filter(

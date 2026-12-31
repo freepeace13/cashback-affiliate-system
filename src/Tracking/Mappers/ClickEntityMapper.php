@@ -13,6 +13,12 @@ class ClickEntityMapper
             id: $entity->id(),
             userId: $entity->userId() ?? '',
             clickRef: $entity->clickRef(),
+            merchantId: $entity->merchantId(),
+            offerId: $entity->offerId(),
+            affiliateNetworkId: $entity->affiliateNetworkId(),
+            destinationUrl: $entity->destinationUrl(),
+            trackingUrl: $entity->trackingUrl(),
+            clickedAt: $entity->clickedAt(),
         );
     }
 
@@ -21,12 +27,12 @@ class ClickEntityMapper
         return new Click(
             id: $data->id,
             userId: $data->userId !== '' ? $data->userId : null,
-            merchantId: (int) $data->merchantId,
-            offerId: $data->offerId !== '' ? (int) $data->offerId : null,
-            affiliateNetworkId: (int) $data->affiliateNetworkId,
+            merchantId: $data->merchantId,
+            offerId: $data->offerId,
+            affiliateNetworkId: $data->affiliateNetworkId,
             destinationUrl: $data->destinationUrl,
             trackingUrl: $data->trackingUrl,
-            clickedAt: new \DateTimeImmutable(),
+            clickedAt: $data->clickedAt,
             clickRef: $data->clickRef,
         );
     }

@@ -36,4 +36,15 @@ final class CreateMerchantTest extends TestCase
         $this->assertSame($expectedSlug, $created->slug());
         $this->assertSame($name, $created->name());
     }
+
+    public function test_a_null_status_defaults_to_active(): void
+    {
+        $action = new CreateMerchantAction(new InMemoryMerchantRepository(), new MerchantEntityMapper());
+
+        $returned = $action->create(new CreateMerchantData('Shop', null, null, null));
+
+        $this->assertSame('active', $returned->status);
+        $this->assertNull($returned->websiteUrl);
+        $this->assertNull($returned->logoUrl);
+    }
 }

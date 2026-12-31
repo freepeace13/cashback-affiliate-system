@@ -17,8 +17,5 @@ use Cashback\Tracking\DTOs\Actions\UpdateClickMetadataData;
  */
 interface UpdatesClickMetadataAction
 {
-    /**
-     * @param array<string,mixed> $metadata Partial metadata to merge into the click.
-     */
     public function update(UpdateClickMetadataData $data): void;
 }

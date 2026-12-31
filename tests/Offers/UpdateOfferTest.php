@@ -38,19 +38,14 @@ final class UpdateOfferTest extends TestCase
         $action = new UpdateOfferAction($repository, $repository, new OfferEntityMapper());
 
         $data = new UpdateOfferData(
-            id: $created->id(),
-            merchantId: 1,
-            affiliateNetworkId: 1,
             title: 'New Name',
             description: 'New description',
             trackingUrl: 'https://example.com/new',
             cashbackType: 'percentage',
             cashbackValue: '5',
-            currency: 'USD',
-            status: 'active',
         );
 
-        $returned = $action->update($data);
+        $returned = $action->update($created->id(), $data);
 
         $this->assertInstanceOf(OfferData::class, $returned);
         $this->assertSame($data->title, $returned->title);
@@ -58,8 +53,8 @@ final class UpdateOfferTest extends TestCase
         $this->assertSame($data->trackingUrl, $returned->trackingUrl);
         $this->assertSame($data->cashbackType, $returned->cashbackType);
         $this->assertSame($data->cashbackValue, $returned->cashbackValue);
-        $this->assertSame($data->currency, $returned->currency);
-        $this->assertSame($data->status, $returned->status);
+        $this->assertSame('USD', $returned->currency);
+        $this->assertSame('inactive', $returned->status, 'update leaves status alone');
 
         $stored = $repository->find($created->id());
         $this->assertNotNull($stored);
@@ -67,7 +62,7 @@ final class UpdateOfferTest extends TestCase
         $this->assertSame($data->title, $stored->title());
     }
 
-    public function test_partial_update_preserves_schedule_when_dates_omitted(): void
+    public function test_update_preserves_the_schedule(): void
     {
         $repository = new InMemoryOfferRepository();
 
@@ -91,21 +86,14 @@ final class UpdateOfferTest extends TestCase
         $action = new UpdateOfferAction($repository, $repository, new OfferEntityMapper());
 
         $data = new UpdateOfferData(
-            id: $created->id(),
-            merchantId: 1,
-            affiliateNetworkId: 1,
             title: 'New Name',
             description: 'New description',
             trackingUrl: 'https://example.com/new',
             cashbackType: 'percentage',
             cashbackValue: '5',
-            currency: 'USD',
-            status: 'active',
-            startsAt: null,
-            endsAt: null,
         );
 
-        $action->update($data);
+        $action->update($created->id(), $data);
 
         $stored = $repository->find($created->id());
         $this->assertNotNull($stored);
@@ -119,21 +107,16 @@ final class UpdateOfferTest extends TestCase
         $action = new UpdateOfferAction($repository, $repository, new OfferEntityMapper());
 
         $data = new UpdateOfferData(
-            id: 999,
-            merchantId: 1,
-            affiliateNetworkId: 1,
             title: 'Any',
             description: 'Any',
             trackingUrl: 'https://example.com',
             cashbackType: 'percentage',
             cashbackValue: '1',
-            currency: 'USD',
-            status: 'active',
         );
 
         $this->expectException(OfferNotFound::class);
         $this->expectExceptionMessage('Offer not found for update');
 
-        $action->update($data);
+        $action->update(999, $data);
     }
 }

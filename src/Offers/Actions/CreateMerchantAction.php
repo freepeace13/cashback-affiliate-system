@@ -26,7 +26,7 @@ class CreateMerchantAction implements CreatesMerchantActionContract
                 id: -1,
                 name: $validated['name'],
                 slug: Str::slug($validated['name']),
-                status: $validated['status'],
+                status: $validated['status'] ?? 'active',
                 websiteUrl: $validated['website_url'] ?? '',
                 logoUrl: $validated['logo_url'] ?? '',
             )

@@ -2,13 +2,13 @@
 
 namespace Cashback\Tests\Offers;
 
+use Cashback\Offers\Exceptions\MerchantNotFound;
 use Cashback\Offers\Actions\UpdateMerchantAction;
 use Cashback\Offers\DTOs\Actions\UpdateMerchantData;
 use Cashback\Offers\Entities\Merchant;
 use Cashback\Offers\Mappers\MerchantEntityMapper;
 use Cashback\Tests\Doubles\InMemoryMerchantRepository;
 use Cashback\Tests\TestCase;
-use RuntimeException;
 
 final class UpdateMerchantTest extends TestCase
 {
@@ -62,9 +62,33 @@ final class UpdateMerchantTest extends TestCase
             status: 'active',
         );
 
-        $this->expectException(RuntimeException::class);
+        $this->expectException(MerchantNotFound::class);
         $this->expectExceptionMessage('Merchant not found for update');
 
         $action->update($data);
+    }
+
+    public function test_omitting_status_does_not_reactivate_an_inactive_merchant(): void
+    {
+        $repository = new InMemoryMerchantRepository([[
+            'id' => 1,
+            'name' => 'Shop',
+            'slug' => 'shop',
+            'status' => 'inactive',
+            'website_url' => 'https://example.com',
+            'logo_url' => '',
+        ]]);
+        $action = new UpdateMerchantAction($repository, new MerchantEntityMapper());
+
+        $returned = $action->update(new UpdateMerchantData(
+            id: 1,
+            name: 'Renamed',
+            slug: 'shop',
+            website_url: null,
+            logo_url: null,
+        ));
+
+        $this->assertSame('Renamed', $returned->name);
+        $this->assertSame('inactive', $returned->status);
     }
 }

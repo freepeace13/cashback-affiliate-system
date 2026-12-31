@@ -11,6 +11,13 @@ use DateTimeImmutable;
 interface OfferQueryRepository
 {
     /**
+     * Every offer, whatever its status or availability.
+     *
+     * @return list<Offer>
+     */
+    public function listOffers(): array;
+
+    /**
      * @return list<Offer>
      */
     public function listActiveOffers(): array;

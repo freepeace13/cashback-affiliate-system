@@ -3,14 +3,20 @@
 namespace Cashback\Transactions\Repositories;
 
 use Cashback\Transactions\Entities\Transaction;
+use Cashback\Transactions\ValueObjects\TransactionID;
 
 interface TransactionRepository
 {
-    public function find($id): ?Transaction;
+    public function find(TransactionID $id): ?Transaction;
 
-    public function findByExternalTransactionId($externalTransactionId): ?Transaction;
+    public function findByExternalTransactionId(string $externalTransactionId): ?Transaction;
 
-    public function listByUserId($userId): array;
+    /**
+     * One page of the user's transactions; $page starts at 1.
+     *
+     * @return list<Transaction>
+     */
+    public function listByUserId(string $userId, int $page, int $perPage): array;
 
     public function create(Transaction $transaction): Transaction;
 

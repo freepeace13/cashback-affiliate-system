@@ -61,7 +61,7 @@ final class RecordOfferClickTest extends TestCase
         };
 
         $eventBus = new class implements EventBus {
-            public function publish($event): void {}
+            public function publish(object $event): void {}
             public function subscribe(string $event, callable $listener): void {}
         };
 
@@ -101,7 +101,7 @@ final class RecordOfferClickTest extends TestCase
             ): void {}
         };
         $eventBus = new class implements EventBus {
-            public function publish($event): void {}
+            public function publish(object $event): void {}
             public function subscribe(string $event, callable $listener): void {}
         };
 

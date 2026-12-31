@@ -9,8 +9,8 @@ src/
 ├── Transactions/  Conversions, confirmations, reversals
 ├── Ledger/        Ledger entries, balances, posting
 ├── Payouts/       Payout requests and lifecycle
-├── Shared/        Shared value objects and cross-module interfaces
-└── Contracts/     Shared ports used across modules (e.g. EventBus)
+├── Support/       Shared value objects and base classes (Money, Currency, ActionData)
+└── Contracts/     Shared ports used across modules (EventBus, LedgerPostingContract)
 ```
 
 ---
@@ -43,9 +43,9 @@ ModuleName/
 
 | Folder           | Role                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actions**      | State-changing use cases (e.g. CreateClick, ConfirmTransaction, RequestPayout). One class per action; handles transaction boundaries and coordinates domain objects.  |
+| **Actions**      | State-changing use cases (e.g. RecordOfferClick, ConfirmTransactionAction). One class per action; handles transaction boundaries and coordinates domain objects.  |
 | **Contracts**    | Caller-facing ports: action interfaces under `Contracts/Actions/`, read ports under `Contracts/Queries/` (one interface per query handler). Concrete handlers implement these. |
-| **Repositories** | Persistence ports. Offers: `OfferQueryRepository` + `OfferCommandRepository`; full adapters may implement `OfferRepository` (extends both). Tracking: `ClickReadRepository` + `ClickWriteRepository`. Other examples: `LedgerEntryRepository`, `LedgerPostingContract`. Implementations live in infrastructure. |
+| **Repositories** | Persistence ports. Offers: `OfferQueryRepository` + `OfferCommandRepository`; full adapters may implement `OfferRepository` (extends both). Tracking: `ClickReadRepository` + `ClickWriteRepository`. Other examples: `LedgerEntryRepository`, `TransactionRepository`. Implementations live in infrastructure. |
 | **DTOs**         | Data transfer for action input/output and query results; keeps boundaries stable.                                                                                     |
 | **Entities**     | Identity, state, invariants, and behavior (Offer, Click, Transaction, LedgerEntry, PayoutRequest).                                                                    |
 | **Enums**        | Enumeration types (e.g. Direction, OfferStatus, TransactionStatus, PayoutStatus).                                                                                     |
@@ -60,32 +60,11 @@ ModuleName/
 
 ---
 
-## Example: Shared
+## Example: Shared code
 
 ```text
-Shared/
-├── Repositories/    LedgerPostingContract
-└── ValueObjects/    Currency, Email, Money
-```
-
----
-
-## Example: Tracking
-
-```text
-Tracking/
-├── Actions/
-├── Contracts/
-│   ├── Actions/
-│   └── Queries/
-├── DTOs/
-│   ├── Actions/
-│   └── Queries/
-├── Entities/
-├── Events/
-├── Mappers/
-├── Queries/
-└── Repositories/    ClickReadRepository, ClickWriteRepository
+Contracts/           EventBus, LedgerPostingContract
+Support/             ActionData, Currency, Email, Money, NotImplemented
 ```
 
 ---
@@ -110,5 +89,6 @@ Offers/
 - **No Application/Domain split**: Types are grouped by kind (Actions, Entities, etc.), not by layer. Keep domain logic in entities, value objects, and services; use actions and query handlers for orchestration.
 - **Repositories for interfaces**: Repository interfaces and persistence contracts live in `Repositories/`; concrete implementations belong in infrastructure.
 - **Queries**: Put `*Query.php` under `DTOs/Queries/` and `*Handler.php` flat under `Queries/` (e.g. `DTOs/Queries/ListUserLedgerEntriesQuery.php`, `Queries/ListUserLedgerEntriesHandler.php`).
-- **Shared**: Use `Shared/` for types used by more than one module (e.g. Money, Currency, LedgerPostingContract). Module-specific types stay in their module.
+- **Shared code**: Put value objects and base classes used by more than one module in `Support/`, and shared ports in `src/Contracts/`. Module-specific types stay in their module.
+- **Unfinished use cases**: Throw `Cashback\Support\NotImplemented` rather than leaving an empty body, so a missing money movement never looks like a successful one.
 

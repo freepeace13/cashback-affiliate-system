@@ -130,6 +130,12 @@ final class PayoutRequest
 
     public function fail(DateTimeImmutable $at, string $reason): void
     {
+        if (in_array($this->status->value(), [PayoutStatus::PAID, PayoutStatus::FAILED], true)) {
+            throw new RuntimeException(
+                "Payout cannot be failed from status [{$this->status->value()}]"
+            );
+        }
+
         $this->status = PayoutStatus::failed();
         $this->failedAt = $at;
         $this->failureReason = $reason;

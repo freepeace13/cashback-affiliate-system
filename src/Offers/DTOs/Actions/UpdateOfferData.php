@@ -21,7 +21,7 @@ class UpdateOfferData extends ActionData
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:255'],
             'trackingUrl' => ['required', 'url'],
-            'cashbackType' => ['required', 'string', 'max:255'],
+            'cashbackType' => ['required', Rule::in(['percentage', 'flat'])],
             'cashbackValue' => ['required', 'numeric', 'min:0'],
         ];
     }

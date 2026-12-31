@@ -21,20 +21,4 @@ final class OfferValidatedScheduleInput
 
         return new DateTimeImmutable((string) $v);
     }
-
-    /**
-     * @param  array<string, mixed>  $validated
-     */
-    public static function optionalDateTimeOrKeepExisting(
-        array $validated,
-        string $key,
-        ?DateTimeImmutable $existing,
-    ): ?DateTimeImmutable {
-        $v = $validated[$key] ?? null;
-        if ($v === null || $v === '') {
-            return $existing;
-        }
-
-        return new DateTimeImmutable((string) $v);
-    }
 }

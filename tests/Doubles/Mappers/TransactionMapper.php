@@ -13,6 +13,9 @@ class TransactionMapper
             userId: $row['user_id'],
             status: $row['status'],
             cashbackAmount: $row['cashback_amount'],
+            confirmedAt: $row['confirmed_at'] ?? null,
+            reversedAt: $row['reversed_at'] ?? null,
+            paidAt: $row['paid_at'] ?? null,
         );
     }
 
@@ -23,6 +26,9 @@ class TransactionMapper
             'user_id' => $transaction->userId(),
             'status' => $transaction->status(),
             'cashback_amount' => $transaction->cashbackAmount(),
+            'confirmed_at' => $transaction->confirmedAt(),
+            'reversed_at' => $transaction->reversedAt(),
+            'paid_at' => $transaction->paidAt(),
         ];
     }
 }

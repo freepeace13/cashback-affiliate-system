@@ -4,6 +4,7 @@ namespace Cashback\Tests\Offers;
 
 use Cashback\Offers\Actions\ScheduleOfferAvailabilityAction;
 use Cashback\Offers\Exceptions\OfferNotFound;
+use Cashback\Offers\Value\DateRange;
 use Cashback\Tests\Doubles\InMemoryOfferRepository;
 use Cashback\Tests\TestCase;
 use DateTimeImmutable;
@@ -19,7 +20,7 @@ final class ScheduleOfferAvailabilityTest extends TestCase
         $start = new DateTimeImmutable('2024-01-01T00:00:00Z');
         $end = new DateTimeImmutable('2024-02-01T00:00:00Z');
 
-        $action->schedule(1, $start, $end);
+        $action->schedule(1, new DateRange($start, $end));
 
         $updated = $repository->find(1);
         $this->assertNotNull($updated);
@@ -33,11 +34,10 @@ final class ScheduleOfferAvailabilityTest extends TestCase
         $action = new ScheduleOfferAvailabilityAction($repository, $repository);
 
         $this->expectException(OfferNotFound::class);
-        $action->schedule(
-            99,
+        $action->schedule(99, new DateRange(
             new DateTimeImmutable('2024-01-01T00:00:00Z'),
             new DateTimeImmutable('2024-02-01T00:00:00Z'),
-        );
+        ));
     }
 
     public function test_it_rejects_inverted_window(): void
@@ -46,11 +46,10 @@ final class ScheduleOfferAvailabilityTest extends TestCase
         $action = new ScheduleOfferAvailabilityAction($repository, $repository);
 
         $this->expectException(InvalidArgumentException::class);
-        $action->schedule(
-            1,
+        $action->schedule(1, new DateRange(
             new DateTimeImmutable('2024-02-01T00:00:00Z'),
             new DateTimeImmutable('2024-01-01T00:00:00Z'),
-        );
+        ));
     }
 
     /**

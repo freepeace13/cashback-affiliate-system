@@ -11,7 +11,7 @@ final class DateRange
         private readonly DateTimeImmutable $start,
         private readonly DateTimeImmutable $end,
     ) {
-        if ($start !== null && $end !== null && $end <= $start) {
+        if ($end <= $start) {
             throw new InvalidArgumentException('End date must be after start date');
         }
     }

@@ -3,13 +3,10 @@
 namespace Cashback\Offers\Actions;
 
 use Cashback\Offers\Contracts\Actions\SchedulesOffersAvailabilityAction;
-use Cashback\Offers\Entities\Offer;
 use Cashback\Offers\Exceptions\OfferNotFound;
 use Cashback\Offers\Repositories\OfferCommandRepository;
 use Cashback\Offers\Repositories\OfferQueryRepository;
-use Cashback\Offers\Services\DateTimeToImmutable;
 use Cashback\Offers\Value\DateRange;
-use DateTimeInterface;
 
 class ScheduleOfferAvailabilityAction implements SchedulesOffersAvailabilityAction
 {

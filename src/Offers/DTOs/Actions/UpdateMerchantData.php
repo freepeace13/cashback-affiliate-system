@@ -13,7 +13,7 @@ class UpdateMerchantData extends ActionData
         public string $slug,
         public ?string $website_url,
         public ?string $logo_url,
-        public ?string $status = 'active',
+        public ?string $status = null, // null keeps the current status
     ) {}
 
     public function rules(): array

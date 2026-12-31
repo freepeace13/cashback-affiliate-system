@@ -9,12 +9,12 @@ class EventBus implements EventBusContract
     /** @var array<string, array<int, callable>> */
     protected array $subscribers = [];
 
-    public function publish($event): void
+    public function publish(object $event): void
     {
         $registeredEvent = $this->resolveEventName($event);
 
         foreach ($this->getEventSubscribers($registeredEvent) as $subscriber) {
-            call_user_func($subscriber['listener'], $event);
+            $subscriber($event);
         }
     }
 
@@ -31,8 +31,9 @@ class EventBus implements EventBusContract
         return is_object($event) ? get_class($event) : $event;
     }
 
+    /** @return array<int, callable> */
     protected function getEventSubscribers(string $event): array
     {
-        return array_values(array_filter($this->subscribers, fn($subscriber) => $subscriber['event'] === $event));
+        return $this->subscribers[$event] ?? [];
     }
 }

@@ -9,7 +9,7 @@ final class ClickData
         public readonly string $userId,
         public readonly string $clickRef = '',
         public readonly int $merchantId = 0,
-        public readonly int $offerId = 0,
+        public readonly ?int $offerId = null,
         public readonly int $affiliateNetworkId = 0,
         public readonly string $destinationUrl = '',
         public readonly string $trackingUrl = '',

@@ -6,7 +6,6 @@ use Cashback\Offers\DTOs\OfferCashbackRuleData;
 use Cashback\Offers\DTOs\OfferData;
 use Cashback\Offers\Entities\Offer;
 use Cashback\Offers\Enums\OfferStatus;
-use Cashback\Offers\Services\OfferValidatedScheduleInput;
 
 class OfferEntityMapper
 {
@@ -52,29 +51,6 @@ class OfferEntityMapper
             cashbackType: $entity->cashbackType(),
             cashbackValue: (string) $entity->cashbackValue(),
             currency: $entity->currency(),
-        );
-    }
-
-    /**
-     * @param  array<string, mixed>  $validated  Output of {@see UpdateOfferData::validate()}
-     */
-    public function mapValidatedUpdateToData(array $validated, Offer $existing): OfferData
-    {
-        $status = ($validated['status'] ?? '') !== '' ? $validated['status'] : 'active';
-
-        return new OfferData(
-            id: (int) $validated['id'],
-            title: $validated['title'],
-            description: $validated['description'] !== '' ? $validated['description'] : null,
-            trackingUrl: $validated['trackingUrl'],
-            cashbackType: $validated['cashbackType'],
-            cashbackValue: (string) $validated['cashbackValue'],
-            currency: $validated['currency'],
-            status: $status,
-            merchantId: (int) $validated['merchantId'],
-            affiliateNetworkId: (int) $validated['affiliateNetworkId'],
-            startsAt: OfferValidatedScheduleInput::optionalDateTimeOrKeepExisting($validated, 'startsAt', $existing->startsAt()),
-            endsAt: OfferValidatedScheduleInput::optionalDateTimeOrKeepExisting($validated, 'endsAt', $existing->endsAt()),
         );
     }
 }

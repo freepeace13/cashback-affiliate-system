@@ -16,9 +16,7 @@ enum TransactionStatus: string
             self::TRACKED => in_array($next, [self::PENDING, self::REVERSED], true),
             self::PENDING => in_array($next, [self::CONFIRMED, self::REVERSED], true),
             self::CONFIRMED => in_array($next, [self::REVERSED, self::PAID], true),
-            self::REVERSED => false,
-            self::PAID => false,
-            default => false,
+            self::REVERSED, self::PAID => false,
         };
     }
 }

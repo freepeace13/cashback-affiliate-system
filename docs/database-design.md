@@ -67,7 +67,7 @@ Partner stores.
 | slug                   | string          |                   |
 | website_url            | string          |                   |
 | logo_url               | string nullable |                   |
-| status                 | string          | Active / disabled |
+| status                 | string          | active / inactive |
 | created_at, updated_at | timestamp       |                   |
 
 
@@ -89,7 +89,7 @@ Cashback offers shown to users.
 | cashback_type          | string             | percentage / flat      |
 | cashback_value         | decimal            |                        |
 | currency               | string             |                        |
-| status                 | string             | Active / disabled      |
+| status                 | string             | active / inactive      |
 | starts_at, ends_at     | timestamp nullable |                        |
 | created_at, updated_at | timestamp          |                        |
 
@@ -169,7 +169,7 @@ Normalized cashback transaction; created/updated from network events.
 | network_event_id                               | bigint nullable    | Source event                          |
 | external_transaction_id                        | string nullable    |                                       |
 | external_order_id                              | string nullable    |                                       |
-| status                                         | string             | pending / confirmed / reversed / paid |
+| status                                         | string             | tracked / pending / confirmed / reversed / paid |
 | order_amount                                   | decimal nullable   |                                       |
 | commission_amount                              | decimal nullable   |                                       |
 | cashback_amount                                | decimal            |                                       |

@@ -27,7 +27,7 @@ class InMemoryMerchantRepository implements MerchantRepository
     public function listMerchantsWithAvailableOffers(): array
     {
         return $this->mapToDomain($this->merchants->filter(
-            fn(array $row) => $row['status'] === 'active' && count($row['offers']) > 0
+            fn(array $row) => $row['status'] === 'active' && count($row['offers'] ?? []) > 0
         ));
     }
 

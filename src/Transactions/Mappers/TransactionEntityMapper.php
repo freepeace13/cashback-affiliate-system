@@ -12,7 +12,7 @@ class TransactionEntityMapper
         return new TransactionData(
             id: (string) $transaction->id(),
             status: $transaction->status()->value,
-            orderAmountInMinor: 0,
+            orderAmountInMinor: null, // not carried by the entity yet
             cashbackAmountInMinor: $transaction->cashbackAmount()->value(),
             currency: $transaction->currency(),
             trackedAt: null,

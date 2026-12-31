@@ -5,7 +5,6 @@ namespace Cashback\Offers\Actions;
 use Cashback\Offers\Contracts\Actions\UpdatesOfferAction as UpdatesOfferActionContract;
 use Cashback\Offers\DTOs\Actions\UpdateOfferData;
 use Cashback\Offers\DTOs\OfferData;
-use Cashback\Offers\Entities\Offer;
 use Cashback\Offers\Exceptions\OfferNotFound;
 use Cashback\Offers\Mappers\OfferEntityMapper;
 use Cashback\Offers\Repositories\OfferCommandRepository;

@@ -26,25 +26,8 @@ class MerchantEntityMapper
             name: $entity->name(),
             slug: $entity->slug(),
             status: $entity->status(),
-            websiteUrl: $entity->websiteUrl(),
+            websiteUrl: $entity->websiteUrl() !== '' ? $entity->websiteUrl() : null,
             logoUrl: $entity->logoUrl() !== '' ? $entity->logoUrl() : null,
-        );
-    }
-
-    /**
-     * @param  array<string, mixed>  $validated  Output of {@see UpdateMerchantData::validate()}
-     */
-    public function mapValidatedUpdateToData(array $validated): MerchantData
-    {
-        $status = $validated['status'] ?? 'active';
-
-        return new MerchantData(
-            id: (int) $validated['id'],
-            name: $validated['name'],
-            slug: $validated['slug'],
-            websiteUrl: $validated['website_url'] ?? '',
-            logoUrl: $validated['logo_url'] ?? '',
-            status: $status,
         );
     }
 }
